@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- No connect-src: the browser itself blocks this page from sending your chat anywhere. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+<title>Chat Wrapped</title>
+<meta name="description" content="Your WhatsApp year as a story. Everything is read in your browser and nothing is uploaded.">
+<meta name="theme-color" content="#123b33">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chat Wrapped: your WhatsApp year as a story">
+<meta property="og:description" content="Who writes to you most, your top emojis, your longest streak. Free, and your chats never leave your device.">
+<meta property="og:url" content="https://magform.github.io/chat-wrapped/">
+<meta property="og:image" content="https://magform.github.io/chat-wrapped/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="home">
+  <h1>Your chats,<br>wrapped.</h1>
+  <p class="lead">Turn your WhatsApp chats into a story about your year. They are read on this device and never uploaded.</p>
+
+  <div id="pick">
+    <label id="drop" for="file">
+      <strong>Choose your chats</strong>
+      <span>Exported chats (.zip, .txt) or a full Android backup (.crypt15, or an unencrypted msgstore.db). You can also drop them here.</span>
+    </label>
+    <input id="file" class="picker" type="file" multiple>
+    <button id="demo" class="quiet" type="button">Try it with a sample chat</button>
+  </div>
+
+  <form id="unlock" hidden autocomplete="off">
+    <label for="key"><strong>Your 64-digit backup key</strong></label>
+    <textarea id="key" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="keynote"></textarea>
+    <p id="keynote">Used once on this device to open the backup, and never saved.</p>
+    <p id="names">The backup only has phone numbers. To see names, add a contacts file (.vcf) or wa.db.crypt15.</p>
+    <label id="addnames" class="quiet" for="contacts">Add contact names</label>
+    <input id="contacts" class="picker" type="file" multiple>
+    <button id="open" type="submit">Open backup</button>
+    <button id="cancel" class="quiet" type="button">Use other chats</button>
+  </form>
+
+  <div id="ready" hidden>
+    <p id="found"></p>
+    <div id="years" role="group" aria-label="Period"></div>
+    <details id="choose">
+      <summary id="chosen"></summary>
+      <p id="rule">Chats where you wrote under 3% of the messages are left out. Tick or untick any chat to change that.</p>
+      <div id="quick"><button type="button" id="auto">Only chats I write in</button><button type="button" id="everything">All</button><button type="button" id="nothing">None</button></div>
+      <ul id="list"></ul>
+    </details>
+    <button id="play" type="button">Play my wrapped</button>
+    <details id="closer">
+      <summary>Look closer at one chat</summary>
+      <input id="search" type="search" placeholder="Search your chats" aria-label="Search your chats" autocomplete="off">
+      <ul id="matches"></ul>
+    </details>
+    <button id="reset" class="quiet" type="button">Use other chats</button>
+  </div>
+
+  <p id="status" role="status"></p>
+
+  <details>
+    <summary>How do I export one chat?</summary>
+    <p><b>Android:</b> open the chat, tap the three dots, then More, then Export chat.</p>
+    <p><b>iPhone:</b> open the chat, tap its name at the top, then scroll down to Export chat.</p>
+    <p>Pick “Without media”: it is faster, and it usually covers more of the chat's history.</p>
+  </details>
+  <details>
+    <summary>How do I use my full backup?</summary>
+    <p>Android only. A backup covers all your chats at once.</p>
+    <p><b>1. Get a key.</b> In WhatsApp, open Settings, Chats, Chat backup, End-to-end encrypted backup. Turn it on and pick the 64-digit encryption key, not a password or passkey (it may be under More options). WhatsApp shows the key only once, so write it down. If you lose it, nobody can open that backup.</p>
+    <p><b>2. Back up.</b> Go back to Chat backup and tap Back up.</p>
+    <p><b>3. Copy the file.</b> On the phone's storage, look in Android/media/com.whatsapp/WhatsApp/Databases for msgstore.db.crypt15.</p>
+    <p><b>4. Get names (optional).</b> In your Contacts app, export your contacts to a .vcf file.</p>
+    <p><b>Already have an unencrypted msgstore.db?</b> Choose it the same way. It needs no key.</p>
+  </details>
+</main>
+
+<section id="story" hidden aria-label="Your wrapped">
+  <div id="progress" aria-hidden="true"></div>
+  <button id="close" type="button" aria-label="Close">✕</button>
+  <div id="slide" tabindex="-1" aria-live="polite"></div>
+  <nav>
+    <button id="prev" type="button">Back</button>
+    <button id="next" type="button">Next</button>
+  </nav>
+</section>
+
+<section id="report" hidden aria-label="One chat up close">
+  <div id="sheet" tabindex="-1"></div>
+</section>
+
+<script src="js/parse.js"></script>
+<script src="js/zip.js"></script>
+<script src="js/sqlite.js"></script>
+<script src="js/backup.js"></script>
+<script src="js/stats.js"></script>
+<script src="js/sample.js"></script>
+<script src="js/card.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

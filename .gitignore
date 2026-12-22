@@ -1,0 +1,9 @@
+# Never commit real chats
+*.zip
+*.txt
+*.crypt*
+node_modules/
+!test/fixtures/*
+*.db
+*.vcf
+*.key
